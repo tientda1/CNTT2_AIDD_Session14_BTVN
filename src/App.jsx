@@ -10,7 +10,7 @@ export default function App() {
   const [list, setList] = useState([]);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('');
-  const [f, setF] = useState({customer: '', phone: '', service: 'wash', weight: ''});
+  const [f, setF] = useState({customer: '', phone: '', service: 'wash', weight: '', express: false});
   const [msg, setMsg] = useState('');
   const [report, setReport] = useState(null);
 
@@ -26,6 +26,7 @@ export default function App() {
   if (w > 0) {
     preview = {wash: 15000, wash_dry: 20000, wash_iron: 30000}[f.service] * w;
     if (w >= 5) preview = preview * 0.9;
+    if (f.express) preview = preview * 1.3;
     preview = Math.round(preview);
   }
 
@@ -35,7 +36,7 @@ export default function App() {
     const d = await r.json();
     if (!r.ok) return setMsg(d.error);
     setMsg('Đã lưu phiếu #' + d.id + ', thành tiền ' + money(d.total));
-    setF({customer: '', phone: '', service: 'wash', weight: ''});
+    setF({customer: '', phone: '', service: 'wash', weight: '', express: false});
     load();
   }
 
@@ -57,6 +58,10 @@ export default function App() {
           {Object.keys(NAMES).map((k) => <option key={k} value={k}>{NAMES[k]}</option>)}
         </select>
         <input type="number" step="0.1" placeholder="Số kg" value={f.weight} onChange={(e) => setF({...f, weight: e.target.value})} />
+        <label className="express-check">
+          <input type="checkbox" checked={f.express} onChange={(e) => setF({...f, express: e.target.checked})} />
+          Giặt gấp
+        </label>
         <span>Tạm tính: <b>{money(preview)}</b></span>
         <button>Lưu phiếu</button>
       </form>
@@ -71,6 +76,7 @@ export default function App() {
       {list.map((o) => (
         <div className="card" key={o.id}>
           <b>#{o.id} {o.customer}</b> · {o.phone}
+          {o.express && <span className="express-tag">GẤP</span>}
           <div>{NAMES[o.service]} {o.weight} kg · {money(o.total)}</div>
           <div>Nhận {vnDate(o.receivedDate)} · Hẹn trả {vnDate(o.pickupDate)} · <i>{ST[o.status]}</i></div>
           {NEXT[o.status] && <button onClick={() => move(o.id, NEXT[o.status])}>Chuyển: {ST[NEXT[o.status]]}</button>}

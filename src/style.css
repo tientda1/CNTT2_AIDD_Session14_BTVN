@@ -5,5 +5,7 @@ form, .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; 
 input, select, button { padding: 8px; font-size: 15px; }
 .card { background: #fff; border: 1px solid #d8dee4; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
 .card button { margin: 8px 8px 0 0; }
+.express-check { display: flex; align-items: center; gap: 4px; }
+.express-tag { color: #b3121b; font-weight: 700; margin-left: 6px; }
 .msg { color: #b3121b; }
 .report { font-weight: 600; }
