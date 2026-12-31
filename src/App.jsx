@@ -25,8 +25,8 @@ export default function App() {
   const w = Number(f.weight);
   if (w > 0) {
     preview = {wash: 15000, wash_dry: 20000, wash_iron: 30000}[f.service] * w;
-    if (w >= 5) preview = preview * 0.9;
-    if (f.express) preview = preview * 1.3;
+    if (w >= 5) preview = preview - preview * 0.1;
+    if (f.express) preview = preview + preview * 0.3;
     preview = Math.round(preview);
   }
 

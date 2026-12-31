@@ -67,11 +67,24 @@ test('express: omitted flag means false, normal pickup is 2 days later', async (
 });
 
 test('express: GET /api/orders includes the express field', async () => {
+  const expressOrder = await createOrder({
+    customer: 'Khách GET gấp',
+    phone: '0911000004',
+    service: 'wash',
+    weight: 2,
+    express: true,
+  });
+  const normalOrder = await createOrder({
+    customer: 'Khách GET thường',
+    phone: '0911000005',
+    service: 'wash',
+    weight: 2,
+    express: false,
+  });
   const res = await fetch(server.baseUrl + '/api/orders');
   assert.equal(res.status, 200);
   const orders = await res.json();
-  assert.ok(orders.length > 0);
   assert.ok(orders.every((o) => typeof o.express === 'boolean'));
-  assert.ok(orders.some((o) => o.express === true));
-  assert.ok(orders.some((o) => o.express === false));
+  assert.equal(orders.find((o) => o.id === expressOrder.id).express, true);
+  assert.equal(orders.find((o) => o.id === normalOrder.id).express, false);
 });

@@ -36,7 +36,7 @@ async function waitForServer(url, child, timeoutMs = 8000) {
 }
 
 export async function startTestServer(options = {}) {
-  const tempDir = mkdtempSync(join(tmpdir(), 'laundry-shop-test-'));
+  const tempDir = options.dbPath ? null : mkdtempSync(join(tmpdir(), 'laundry-shop-test-'));
   const dbPath = options.dbPath || join(tempDir, 'test.db');
   const port = await getFreePort();
   const child = spawn(process.execPath, ['server.js'], {
@@ -69,7 +69,7 @@ export async function startTestServer(options = {}) {
           resolve();
         });
       });
-      if (!options.dbPath) rmSync(tempDir, {recursive: true, force: true});
+      if (tempDir) rmSync(tempDir, {recursive: true, force: true});
     },
   };
 }
